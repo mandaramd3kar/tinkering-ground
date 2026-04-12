@@ -7,6 +7,12 @@ const NODE_DEFS = [
   { id: 2, name: "Database", initClockMs: 1700, color: "#bc8cff" }
 ];
 
+const DRIFT_PROFILES = [
+  { baseScale: 1, wobbleScale: 0.18, wobblePhase: 0 },
+  { baseScale: 0.04, wobbleScale: 0.08, wobblePhase: 1.7 },
+  { baseScale: -1, wobbleScale: 0.18, wobblePhase: 3.1 }
+];
+
 const DEFAULT_NODE_OFFSETS = NODE_DEFS.map((node) => node.initClockMs);
 
 const canvas = document.getElementById("timeline-canvas");
@@ -128,11 +134,11 @@ function initializeOffsetControls() {
 
 function updateDrift() {
   const base = state.settings.driftLimit;
-  const patterns = [-1, 0.35, 1];
 
   state.nodes.forEach((node, index) => {
-    const wobble = Math.sin((state.tick + index) * 0.55) * base * 0.22;
-    node.driftMsPerSec = patterns[index] * base + wobble;
+    const profile = DRIFT_PROFILES[index];
+    const wobble = Math.sin(state.tick * 0.55 + profile.wobblePhase) * base * profile.wobbleScale;
+    node.driftMsPerSec = base * profile.baseScale + wobble;
     node.clockMs += TICK_MS * (1 + node.driftMsPerSec / 1000);
 
     if (state.settings.ntpEnabled) {
