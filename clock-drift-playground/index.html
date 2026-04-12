@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clock Drift Playground</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <section class="sidebar-section">
+          <h3>Playback</h3>
+          <div class="playback-row">
+            <button id="pause-button" class="transport-button" type="button" aria-label="Pause simulation" title="Pause simulation">
+              <span id="pause-icon" class="transport-icon transport-icon--pause" aria-hidden="true">
+                <span></span>
+                <span></span>
+              </span>
+            </button>
+            <button id="reset-button" class="ghost" type="button">Reset</button>
+          </div>
+        </section>
+
+        <section class="sidebar-section">
+          <h3>Clock Model</h3>
+          <div class="stack-controls">
+            <button id="logical-button" type="button">Logical Clocks</button>
+            <label class="toggle-card" for="ntp-toggle">
+              <span class="toggle-copy">
+                <strong>NTP Correction</strong>
+                <small>Pull drifting clocks toward real time.</small>
+              </span>
+              <input id="ntp-toggle" type="checkbox">
+            </label>
+          </div>
+        </section>
+
+        <section class="sidebar-section">
+          <h3>Network</h3>
+          <div class="control-stack">
+            <label class="slider-card" for="drift-slider">
+              <span class="slider-title">Drift</span>
+              <strong id="drift-value">8 ms/sec</strong>
+              <input id="drift-slider" type="range" min="0" max="30" step="1" value="8">
+            </label>
+            <label class="slider-card" for="latency-slider">
+              <span class="slider-title">Network Latency</span>
+              <strong id="latency-value">1500 ms</strong>
+              <input id="latency-slider" type="range" min="500" max="4000" step="250" value="1500">
+            </label>
+          </div>
+        </section>
+
+        <section class="sidebar-section">
+          <h3>Reset Offsets</h3>
+          <p class="section-note">These offsets are applied the next time you hit reset.</p>
+          <div id="offset-list"></div>
+        </section>
+      </aside>
+
+      <main class="main">
+        <div class="stage-header">
+          <p class="kicker">Clock Drift Playground</p>
+          <div class="stage-title-row">
+            <h1>Three clocks. One broken timeline.</h1>
+            <div id="mode-badge" class="mode-badge">Wall Clock</div>
+          </div>
+        </div>
+        <div class="stage">
+          <canvas id="timeline-canvas"></canvas>
+        </div>
+      </main>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>
