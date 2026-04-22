@@ -15,7 +15,7 @@ const DEMO_RECORD = {
   id: '11111111-1111-1111-1111-111111111111',
   customerId: DEMO_USER.id,
   piiType: 'PAN',
-  maskedDisplay: '**** **** **** 1234',
+  maskedDisplay: '**** **** **** 0011',
   panFormat: '4-4-4-4',
 };
 
@@ -61,7 +61,7 @@ const state = {
 
 state.records.set(DEMO_RECORD.id, {
   ...DEMO_RECORD,
-  ...sealPan('4111111111111111'),
+  ...sealPan('4111234567890011'),
 });
 
 function now() {

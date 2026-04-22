@@ -9,9 +9,8 @@ if (root) {
   const fields = [
     {
       title: 'PAN',
-      fieldLabel: '4111 1111 1111 1111',
-      cleartextPan: '4111 1111 1111 1111',
-      maskedDisplay: '**** **** **** 1111',
+      fieldLabel: '**** **** **** 0011',
+      maskedDisplay: '**** **** **** 0011',
       recordId: '11111111-1111-1111-1111-111111111111',
       purpose: 'VIEW_OWN_DATA',
     },

@@ -115,7 +115,7 @@ export class PiiField {
 
     this.valueEl = createEl('div', {
       className: 'pii-field__value',
-      textContent: cleartextPan || maskedDisplay,
+      textContent: maskedDisplay,
       dataset: { state: 'hidden' },
       'aria-live': 'polite',
     });
@@ -461,7 +461,7 @@ export class PiiField {
 
   syncUi() {
     this.valueEl.dataset.state = this.state;
-    this.valueEl.textContent = this.options.cleartextPan || this.options.maskedDisplay;
+    this.valueEl.textContent = this.options.maskedDisplay;
     this.paintDelayInputEl.value = String(this.paintDelayMs);
     this.paintDelayValueEl.textContent = `${this.paintDelayMs} ms`;
     this.buttonEl.textContent = this.state === 'revealed' ? 'Hide' : 'Show';
