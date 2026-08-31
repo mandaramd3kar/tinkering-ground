@@ -1,0 +1,260 @@
+schema_version: "1.0.0"
+profile_name: marketplace-5m
+description: >-
+  Synthetic medium-sized marketplace and payments portfolio for an explainable
+  graph-fraud detection playground. Rates are scenario assumptions.
+
+seed: 20260910
+generator_version: "1.0.0"
+
+time:
+  timezone: UTC
+  activity_start: "2026-01-01T00:00:00Z"
+  activity_days: 180
+  label_observation_days: 120
+  graph_snapshot_cadence: 1d
+  final_period_volume_uplift:
+    days: 21
+    factor: 1.20
+
+scale:
+  transactions: 5000000
+  entities:
+    accounts: 800000
+    payment_tokens: 1000000
+    devices: 350000
+    ip_addresses: 180000
+    addresses: 650000
+    merchants: 600
+    terminals: 900
+    beneficiaries: 40000
+
+channel_mix:
+  cnp:
+    count: 4250000
+    share: 0.85
+  cp:
+    count: 750000
+    share: 0.15
+
+initial_state_mix:
+  approved:
+    count: 4475000
+    share: 0.895
+  declined:
+    count: 490000
+    share: 0.098
+  blocked:
+    count: 25000
+    share: 0.005
+  review_hold:
+    count: 10000
+    share: 0.002
+
+currencies:
+  USD:
+    share: 0.70
+    fixed_usd_rate: 1.00
+  EUR:
+    share: 0.15
+    fixed_usd_rate: 1.10
+  GBP:
+    share: 0.10
+    fixed_usd_rate: 1.28
+  CAD:
+    share: 0.05
+    fixed_usd_rate: 0.74
+
+merchant_segments:
+  general_retail:
+    merchant_count: 150
+    transaction_count: 1300000
+    amount_model: lognormal
+    median_usd: 62
+  digital_goods:
+    merchant_count: 90
+    transaction_count: 900000
+    amount_model: lognormal
+    median_usd: 24
+  subscription:
+    merchant_count: 72
+    transaction_count: 800000
+    amount_model: recurring_tiers
+    median_usd: 19
+  travel:
+    merchant_count: 48
+    transaction_count: 500000
+    amount_model: lognormal
+    median_usd: 310
+  food_delivery:
+    merchant_count: 90
+    transaction_count: 600000
+    amount_model: lognormal
+    median_usd: 31
+  marketplace_seller:
+    merchant_count: 90
+    transaction_count: 600000
+    amount_model: catalog_mixture
+    median_usd: 74
+  luxury_electronics:
+    merchant_count: 30
+    transaction_count: 200000
+    amount_model: lognormal
+    median_usd: 640
+  services_other:
+    merchant_count: 30
+    transaction_count: 100000
+    amount_model: broad_mixture
+    median_usd: 105
+
+customer_segments:
+  consumer_retail: 0.72
+  small_business_buyer: 0.12
+  subscription_customer: 0.10
+  marketplace_power_buyer: 0.06
+
+account_age_mix:
+  created_during_activity: 0.15
+  age_181_to_730_days_at_start: 0.35
+  older_than_730_days_at_start: 0.50
+
+fraud:
+  malicious_attempts:
+    count: 30000
+    share: 0.006
+  confirmed_fraud:
+    count: 6000
+    share: 0.0012
+  disputes:
+    total:
+      count: 17500
+      share: 0.0035
+    fraud_coded:
+      count: 5000
+      share: 0.001
+    non_fraud:
+      count: 12500
+      share: 0.0025
+  archetypes:
+    card_testing:
+      share: 0.24
+      attempts: 7200
+    account_takeover:
+      share: 0.20
+      attempts: 6000
+    mule_payout_convergence:
+      share: 0.18
+      attempts: 5400
+    synthetic_identity_bust_out:
+      share: 0.14
+      attempts: 4200
+    merchant_refund_collusion:
+      share: 0.10
+      attempts: 3000
+    promotion_trial_abuse:
+      share: 0.09
+      attempts: 2700
+    friendly_fraud:
+      share: 0.05
+      attempts: 1500
+  campaign_constraints:
+    minimum_campaigns: 60
+    minimum_per_archetype: 5
+    minimum_cross_merchant_share: 0.30
+    minimum_cross_layer_share: 0.20
+    minimum_multi_window_share: 0.20
+    merchant_spike_rate_min: 0.015
+    merchant_spike_rate_max: 0.022
+
+label_delays_days:
+  block_confirmation:
+    min: 0
+    median: 2
+    max: 14
+  partner_warning:
+    min: 2
+    median: 12
+    max: 45
+  fraud_dispute:
+    min: 7
+    median: 42
+    max: 120
+  non_fraud_dispute:
+    min: 7
+    median: 35
+    max: 120
+  investigator_confirmation:
+    min: 1
+    median: 7
+    max: 30
+
+confounders:
+  household_sharing: 20000
+  corporate_nat: 200
+  university_residence_network: 50
+  public_wifi: 100
+  family_card_sharing: 8000
+  marketplace_batch_payout: 120
+  subscription_retry: 60
+  flash_sale: 40
+  support_center: 20
+  address_reassignment: 5000
+
+graph:
+  strict_identity_confidence: 0.80
+  exploratory_identity_confidence: 0.50
+  snapshot_cadence: 1d
+  leiden_resolution: 1.0
+  max_betweenness_component_vertices: 50000
+  feature_windows: [10m, 1h, 24h, 7d, 30d, 90d]
+  edge_half_life_days:
+    same_ip: 1
+    used_device: 30
+    recovery_contact: 7
+    associated_address: 180
+    used_token: 90
+    transfer_or_payout: 30
+    refund_destination: 60
+    confirmed_dispute: 180
+
+model:
+  train_days: [1, 120]
+  validation_days: [121, 150]
+  test_days: [151, 180]
+  sampled_training_positive_share: 0.20
+  parameters:
+    n_estimators: 600
+    max_depth: 6
+    learning_rate: 0.05
+    min_child_weight: 10
+    subsample: 0.8
+    colsample_bytree: 0.8
+    reg_lambda: 2.0
+    reg_alpha: 0.1
+    eval_metric: aucpr
+    tree_method: hist
+    random_state: 20260910
+    early_stopping_rounds: 40
+
+policy:
+  review_probability: 0.65
+  step_up_probability: 0.35
+  model_block_probability: 0.98
+  model_block_minimum_evidence_families: 2
+  model_block_enabled: true
+  review_capacity_default: 0.005
+
+demo:
+  case_count: 12
+  max_nodes_per_case: 300
+  max_edges_per_case: 1000
+  hard_max_nodes_per_case: 500
+  hard_max_edges_per_case: 2000
+
+performance:
+  chunk_size: 250000
+  full_pipeline_seconds_max: 900
+  peak_memory_gib_max: 8
+  smoke_transactions: 50000
+  smoke_pipeline_seconds_max: 90
+

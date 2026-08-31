@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fraud-graph-playground"
+version = "0.1.0"
+description = "Synthetic graph fraud detection pipeline and investigation demo"
+requires-python = ">=3.11"
+dependencies = [
+  "duckdb>=1.2.2",
+  "jsonschema>=4.23",
+  "numpy>=2.1",
+  "pandas>=2.2",
+  "pyarrow>=19.0",
+  "python-igraph>=0.11.8",
+  "PyYAML>=6.0.2",
+  "scikit-learn>=1.6",
+  "xgboost>=3.0"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "pytest-cov>=6.0", "ruff>=0.9"]
+
+[project.scripts]
+fraud-graph = "fraud_graph.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "pipeline"}
+
+[tool.setuptools.packages.find]
+where = ["pipeline"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

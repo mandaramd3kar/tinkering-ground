@@ -1,0 +1,18 @@
+Metadata-Version: 2.4
+Name: fraud-graph-playground
+Version: 0.1.0
+Summary: Synthetic graph fraud detection pipeline and investigation demo
+Requires-Python: >=3.11
+Requires-Dist: duckdb>=1.2.2
+Requires-Dist: jsonschema>=4.23
+Requires-Dist: numpy>=2.1
+Requires-Dist: pandas>=2.2
+Requires-Dist: pyarrow>=19.0
+Requires-Dist: python-igraph>=0.11.8
+Requires-Dist: PyYAML>=6.0.2
+Requires-Dist: scikit-learn>=1.6
+Requires-Dist: xgboost>=3.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.3; extra == "dev"
+Requires-Dist: pytest-cov>=6.0; extra == "dev"
+Requires-Dist: ruff>=0.9; extra == "dev"

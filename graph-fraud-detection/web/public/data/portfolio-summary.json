@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "synthetic": true,
+  "dataset_id": "marketplace-5m-seed-20260910-n-50000",
+  "activity_start": "2026-01-01T00:00:00Z",
+  "activity_end": "2026-06-29T23:59:59.999999Z",
+  "transactions": 50000,
+  "confirmed_fraud": 60,
+  "disputes": 175,
+  "confirmed_fraud_rate": 0.0012,
+  "dispute_rate": 0.0035,
+  "review_capacity": 0.005,
+  "cost_assumptions": {
+    "review_usd": 8.0,
+    "step_up_usd": 1.2,
+    "false_positive_usd": 38.0,
+    "fraud_loss_multiplier": 1.35
+  }
+}

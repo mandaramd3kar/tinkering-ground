@@ -1,0 +1,27 @@
+# Generated data and analytical artifacts
+data/generated/
+artifacts/full/
+artifacts/models/
+artifacts/features/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Web application
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+
+# Local state
+.duckdb/
+*.duckdb
+*.duckdb.wal
+.DS_Store
+Thumbs.db
+

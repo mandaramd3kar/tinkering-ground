@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/graph-fraud-detection/manifest.schema.json",
+  "title": "Graph fraud demo manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "artifact_version",
+    "dataset",
+    "models",
+    "policy_version",
+    "generated_at",
+    "files",
+    "cases"
+  ],
+  "properties": {
+    "schema_version": {"type": "string", "pattern": "^[1-9][0-9]*\\.[0-9]+\\.[0-9]+$"},
+    "artifact_version": {"type": "string", "minLength": 1},
+    "dataset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dataset_id", "profile_name", "profile_sha256", "seed", "activity_start", "activity_end", "observation_end", "manifest_sha256"],
+      "properties": {
+        "dataset_id": {"type": "string", "minLength": 1},
+        "profile_name": {"const": "marketplace-5m"},
+        "profile_sha256": {"$ref": "#/$defs/sha256"},
+        "seed": {"type": "integer", "minimum": 0},
+        "activity_start": {"$ref": "#/$defs/utcTimestamp"},
+        "activity_end": {"$ref": "#/$defs/utcTimestamp"},
+        "observation_end": {"$ref": "#/$defs/utcTimestamp"},
+        "manifest_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "models": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["row_model_version", "graph_model_version", "feature_set_version", "metrics_file"],
+      "properties": {
+        "row_model_version": {"type": "string", "minLength": 1},
+        "graph_model_version": {"type": "string", "minLength": 1},
+        "feature_set_version": {"type": "string", "minLength": 1},
+        "metrics_file": {"$ref": "#/$defs/relativePath"}
+      }
+    },
+    "policy_version": {"type": "string", "minLength": 1},
+    "generated_at": {"$ref": "#/$defs/utcTimestamp"},
+    "files": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["portfolio_summary", "model_metrics", "case_index"],
+      "properties": {
+        "portfolio_summary": {"$ref": "#/$defs/relativePath"},
+        "model_metrics": {"$ref": "#/$defs/relativePath"},
+        "case_index": {"$ref": "#/$defs/relativePath"}
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["case_id", "title", "path", "sha256"],
+        "properties": {
+          "case_id": {"$ref": "#/$defs/caseId"},
+          "title": {"type": "string", "minLength": 1, "maxLength": 120},
+          "path": {"$ref": "#/$defs/relativePath"},
+          "sha256": {"$ref": "#/$defs/sha256"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "caseId": {"type": "string", "pattern": "^case_[0-9a-z]+$"},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "utcTimestamp": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "allOf": [
+        {"not": {"pattern": "(^|[\\\\/])\\.\\.([\\\\/]|$)"}},
+        {"not": {"pattern": "^[A-Za-z]:"}},
+        {"not": {"pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:"}},
+        {"not": {"pattern": "^[\\\\/]"}}
+      ]
+    }
+  }
+}
+

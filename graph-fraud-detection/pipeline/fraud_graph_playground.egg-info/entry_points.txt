@@ -1,0 +1,2 @@
+[console_scripts]
+fraud-graph = fraud_graph.cli:main

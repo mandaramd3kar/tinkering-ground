@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0.0",
+  "artifact_version": "demo-1.0.0",
+  "dataset": {
+    "dataset_id": "marketplace-5m-seed-20260910-n-50000",
+    "profile_name": "marketplace-5m",
+    "profile_sha256": "d58ec5d123eea1987d3c8e898efa35008c1a5692aad7a3d775364aaa4f7e76d8",
+    "seed": 20260910,
+    "activity_start": "2026-01-01T00:00:00Z",
+    "activity_end": "2026-06-29T23:59:59.999999Z",
+    "observation_end": "2026-10-27T23:59:59.999999Z",
+    "manifest_sha256": "a6ae262f131646b1d5b9b89720576d7dfef3c217f8a162541f8b3072c637c422"
+  },
+  "models": {
+    "row_model_version": "row-xgb-1.0.0",
+    "graph_model_version": "graph-xgb-1.0.0",
+    "feature_set_version": "1.0.0",
+    "metrics_file": "model-metrics.json"
+  },
+  "policy_version": "hybrid-policy-1.0.0",
+  "generated_at": "2026-08-23T22:12:00.485309Z",
+  "files": {
+    "portfolio_summary": "portfolio-summary.json",
+    "model_metrics": "model-metrics.json",
+    "case_index": "case-index.json"
+  },
+  "cases": [
+    {
+      "case_id": "case_35942e046a26803483f0",
+      "title": "Card Testing · Case 01",
+      "path": "cases/case_35942e046a26803483f0.json",
+      "sha256": "3e006e51d8a9545f57048ba85ae2c4f01d0588f0a9b35ee3da3bfc77cfbc21ae"
+    },
+    {
+      "case_id": "case_a44bf5b19a17f3b5d042",
+      "title": "Card Testing · Case 02",
+      "path": "cases/case_a44bf5b19a17f3b5d042.json",
+      "sha256": "e5e02906e877482e53be0991c133778ca8e25aff54766055b9bd1a84756c9793"
+    },
+    {
+      "case_id": "case_4c2e5dc19ff50cb99dd9",
+      "title": "Card Testing · Case 03",
+      "path": "cases/case_4c2e5dc19ff50cb99dd9.json",
+      "sha256": "28f2230e9670c0b45a824b194cfb132268d65afa859210bf9528222bf85261d0"
+    },
+    {
+      "case_id": "case_90f9241bd8b5ea1a0dac",
+      "title": "Shared infrastructure · Case 04",
+      "path": "cases/case_90f9241bd8b5ea1a0dac.json",
+      "sha256": "c0c800b991e6c668b7c3dc40a9fd13834dcef551ce20d077e4df60afd671943f"
+    },
+    {
+      "case_id": "case_102b9600aedc657f4314",
+      "title": "Shared infrastructure · Case 05",
+      "path": "cases/case_102b9600aedc657f4314.json",
+      "sha256": "38dc919f1425ea31f1a24f68f3d153274dd4a4a21fb319e9a40794b6fd9cf4a7"
+    },
+    {
+      "case_id": "case_c13cdd4e7570cffefa85",
+      "title": "Card Testing · Case 06",
+      "path": "cases/case_c13cdd4e7570cffefa85.json",
+      "sha256": "d81a531aa24286e0a1ae3b95468748adffcc504cb8b4da44aa5c3fc0349ae911"
+    },
+    {
+      "case_id": "case_90c98ee19c19919e1e29",
+      "title": "Relationship review · Case 07",
+      "path": "cases/case_90c98ee19c19919e1e29.json",
+      "sha256": "76f78b16e99322296b1996c340b841c1c5e5f68a4b4922bfbdb587fdde240c2c"
+    },
+    {
+      "case_id": "case_9d01b50dc0a461ff3f36",
+      "title": "Relationship review · Case 08",
+      "path": "cases/case_9d01b50dc0a461ff3f36.json",
+      "sha256": "4adc4f9b646b8f88f18f4ed447d7422a730a620ad6b0d522cf28694b061f0d0f"
+    },
+    {
+      "case_id": "case_1be61396283cfb080acd",
+      "title": "Shared infrastructure · Case 09",
+      "path": "cases/case_1be61396283cfb080acd.json",
+      "sha256": "307df866ebf5cd1e09b8a8c803c7168742ec85365cd2a7eca1afd23d33f3017c"
+    },
+    {
+      "case_id": "case_7013c9a7352767f585d0",
+      "title": "Card Testing · Case 10",
+      "path": "cases/case_7013c9a7352767f585d0.json",
+      "sha256": "3c57241bc2b95046492e9f6f0c8cbe607956452ee7504c93ec05319815fe1241"
+    },
+    {
+      "case_id": "case_90ac703d0872eb95ceed",
+      "title": "Shared infrastructure · Case 11",
+      "path": "cases/case_90ac703d0872eb95ceed.json",
+      "sha256": "95ee7244bd68d11d9f2aa5c7cafaa4baa3e1dc9e4552905faf8c3e14ff8fff1a"
+    },
+    {
+      "case_id": "case_a77e5a96a30ea9877ead",
+      "title": "Card Testing · Case 12",
+      "path": "cases/case_a77e5a96a30ea9877ead.json",
+      "sha256": "57b4c6570cf66d5fd7efb4a82ea417b7c327f0684181edd88604a59df6716907"
+    }
+  ]
+}

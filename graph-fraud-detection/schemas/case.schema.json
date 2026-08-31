@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/graph-fraud-detection/case.schema.json",
+  "title": "Graph fraud investigation case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "case_id",
+    "title",
+    "case_type",
+    "focal_transaction_id",
+    "decision_time",
+    "label_view",
+    "scores",
+    "decision",
+    "nodes",
+    "edges",
+    "evidence_paths",
+    "timeline",
+    "feature_contributions"
+  ],
+  "properties": {
+    "schema_version": {"type": "string", "pattern": "^[1-9][0-9]*\\.[0-9]+\\.[0-9]+$"},
+    "case_id": {"type": "string", "pattern": "^case_[0-9a-z]+$"},
+    "title": {"type": "string", "minLength": 1, "maxLength": 120},
+    "summary": {"type": "string", "maxLength": 500},
+    "case_type": {
+      "enum": ["true_positive", "false_positive", "false_negative", "true_negative", "unresolved"]
+    },
+    "focal_transaction_id": {"type": "string", "pattern": "^txn_[0-9a-z]+$"},
+    "decision_time": {"$ref": "#/$defs/utcTimestamp"},
+    "label_view": {"enum": ["mature_retrospective", "operational_as_of"]},
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "label_state": {"enum": ["confirmed_fraud", "non_fraud_dispute", "legitimate", "unresolved"]},
+        "archetype": {"type": ["string", "null"]},
+        "confounder": {"type": ["string", "null"]},
+        "label_discovered_at": {"anyOf": [{"$ref": "#/$defs/utcTimestamp"}, {"type": "null"}]}
+      }
+    },
+    "scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["row_probability", "graph_probability", "row_model_version", "graph_model_version", "feature_set_version"],
+      "properties": {
+        "row_probability": {"$ref": "#/$defs/probability"},
+        "graph_probability": {"$ref": "#/$defs/probability"},
+        "row_model_version": {"type": "string", "minLength": 1},
+        "graph_model_version": {"type": "string", "minLength": 1},
+        "feature_set_version": {"type": "string", "minLength": 1}
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision_id", "action", "policy_version", "reason_codes", "matched_rule_ids", "suppressed_rule_ids", "policy_trace"],
+      "properties": {
+        "decision_id": {"type": "string", "pattern": "^dec_[0-9a-z]+$"},
+        "action": {"$ref": "#/$defs/action"},
+        "policy_version": {"type": "string", "minLength": 1},
+        "reason_codes": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "matched_rule_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^R_[A-Z0-9_]+$"}},
+        "suppressed_rule_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^R_[A-Z0-9_]+$"}},
+        "policy_trace": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {"$ref": "#/$defs/node"}
+    },
+    "edges": {
+      "type": "array",
+      "maxItems": 2000,
+      "items": {"$ref": "#/$defs/edge"}
+    },
+    "evidence_paths": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {"$ref": "#/$defs/evidencePath"}
+    },
+    "timeline": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/timelineEvent"}
+    },
+    "feature_contributions": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/contribution"}
+    },
+    "snapshots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["at", "visible_node_ids", "visible_edge_ids", "graph_probability", "action"],
+        "properties": {
+          "at": {"$ref": "#/$defs/utcTimestamp"},
+          "visible_node_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+          "visible_edge_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+          "graph_probability": {"$ref": "#/$defs/probability"},
+          "action": {"$ref": "#/$defs/action"}
+        }
+      }
+    },
+    "counterfactual": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["edge_id", "operation", "graph_probability", "action", "reason_codes", "evidence_path_ids", "feature_deltas"],
+      "properties": {
+        "edge_id": {"type": "string", "pattern": "^edge_[0-9a-z]+$"},
+        "operation": {"enum": ["reject", "reinstate"]},
+        "graph_probability": {"$ref": "#/$defs/probability"},
+        "action": {"$ref": "#/$defs/action"},
+        "reason_codes": {"type": "array", "items": {"type": "string"}},
+        "evidence_path_ids": {"type": "array", "items": {"type": "string"}},
+        "feature_deltas": {"type": "array", "items": {"$ref": "#/$defs/contribution"}}
+      }
+    }
+  },
+  "$defs": {
+    "utcTimestamp": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "probability": {"type": "number", "minimum": 0, "maximum": 1},
+    "action": {"enum": ["allow", "step_up", "review", "block"]},
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "entity_type", "label", "first_seen", "last_seen", "is_focal", "known_risk_at_decision", "position"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "entity_type": {"enum": ["account", "token", "device", "ip", "address", "merchant", "terminal", "beneficiary", "email", "phone", "document", "transaction"]},
+        "label": {"type": "string", "minLength": 1, "maxLength": 80},
+        "first_seen": {"$ref": "#/$defs/utcTimestamp"},
+        "last_seen": {"$ref": "#/$defs/utcTimestamp"},
+        "is_focal": {"type": "boolean"},
+        "known_risk_at_decision": {"type": "boolean"},
+        "attributes": {"type": "object"},
+        "position": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y"],
+          "properties": {"x": {"type": "number"}, "y": {"type": "number"}}
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "source", "target", "edge_type", "graph_layer", "directed", "event_time", "discovered_at", "valid_from", "confidence", "provenance_event_id", "provenance_type", "resolution_method", "review_status", "decayed_weight"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^edge_[0-9a-z]+$"},
+        "source": {"type": "string", "minLength": 1},
+        "target": {"type": "string", "minLength": 1},
+        "edge_type": {"type": "string", "minLength": 1},
+        "graph_layer": {"enum": ["identity", "money_flow", "behavior"]},
+        "directed": {"type": "boolean"},
+        "event_time": {"$ref": "#/$defs/utcTimestamp"},
+        "discovered_at": {"$ref": "#/$defs/utcTimestamp"},
+        "valid_from": {"$ref": "#/$defs/utcTimestamp"},
+        "valid_to": {"anyOf": [{"$ref": "#/$defs/utcTimestamp"}, {"type": "null"}]},
+        "confidence": {"$ref": "#/$defs/probability"},
+        "decayed_weight": {"$ref": "#/$defs/probability"},
+        "provenance_event_id": {"type": "string", "pattern": "^evt_[0-9a-z]+$"},
+        "provenance_type": {"type": "string", "minLength": 1},
+        "resolution_method": {"enum": ["deterministic", "verified_identifier", "probabilistic", "investigator"]},
+        "review_status": {"enum": ["unreviewed", "confirmed", "rejected", "superseded"]},
+        "reviewer_id": {"type": ["string", "null"]},
+        "reviewed_at": {"anyOf": [{"$ref": "#/$defs/utcTimestamp"}, {"type": "null"}]}
+      }
+    },
+    "evidencePath": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path_id", "node_ids", "edge_ids", "reason_codes", "independent_evidence_families", "total_cost"],
+      "properties": {
+        "path_id": {"type": "string", "minLength": 1},
+        "node_ids": {"type": "array", "minItems": 2, "maxItems": 5, "items": {"type": "string"}},
+        "edge_ids": {"type": "array", "minItems": 1, "maxItems": 4, "items": {"type": "string"}},
+        "reason_codes": {"type": "array", "items": {"type": "string"}},
+        "independent_evidence_families": {"type": "integer", "minimum": 1},
+        "total_cost": {"type": "number", "minimum": 0}
+      }
+    },
+    "timelineEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_id", "event_type", "event_time", "discovered_at", "label"],
+      "properties": {
+        "event_id": {"type": "string", "pattern": "^evt_[0-9a-z]+$"},
+        "event_type": {"type": "string", "minLength": 1},
+        "event_time": {"$ref": "#/$defs/utcTimestamp"},
+        "discovered_at": {"$ref": "#/$defs/utcTimestamp"},
+        "label": {"type": "string", "minLength": 1},
+        "node_ids": {"type": "array", "items": {"type": "string"}},
+        "edge_ids": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "contribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["feature", "value", "contribution"],
+      "properties": {
+        "feature": {"type": "string", "minLength": 1},
+        "value": {"type": ["number", "string", "boolean", "null"]},
+        "contribution": {"type": "number"},
+        "reason_code": {"type": ["string", "null"]}
+      }
+    }
+  }
+}
+
