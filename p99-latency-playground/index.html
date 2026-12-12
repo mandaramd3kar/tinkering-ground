@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The p99 playground</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<main>
+<p class="eyebrow">Distributed systems · 100 synthetic requests</p>
+<h1>Same service p99.<br>Different checkout latency.</h1>
+<p class="intro">Each service takes 50 ms on 99 calls and 1,000 ms on one. Move the slow calls to different requests and compare what happens to the whole path.</p>
+<div class="control"><label for="steps">Sequential services</label>
+<select id="steps"><option value="2" selected>2 services</option><option value="3">3 services</option><option value="4">4 services</option><option value="5">5 services (checkout)</option></select></div>
+<p id="path"></p>
+<div id="results" aria-live="polite"></div>
+<p class="footnote">Nearest-rank p99 is the 99th sorted value out of 100. The end-to-end time is the sum of the service calls on that request. This toy model does not include network overhead, retries, or queueing.</p>
+<noscript>Enable JavaScript to run the simulation.</noscript>
+</main>
+</body>
+</html>
