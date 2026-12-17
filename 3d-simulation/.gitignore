@@ -1,0 +1,5 @@
+.gl/
+__pycache__/
+*.wav
+*.jpg
+*.raw
